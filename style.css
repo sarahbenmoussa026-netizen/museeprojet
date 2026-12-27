@@ -1,0 +1,130 @@
+body {
+  margin: 0;
+  background: #F4EBDD;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #432D23;
+  padding: 20px 48px;
+}
+
+header nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 28px;
+}
+
+header nav a {
+  color: #F4EBDD;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+h1 {
+  text-align: right;
+  font-size: 60px;
+  letter-spacing: 6px;
+  margin: 30px 48px;
+  color: #F4EBDD;
+  text-shadow: 2px 2px 3px #35241D;
+}
+h3 {
+    text-align: center;
+    font-size: : 60px;
+    color: #432D23;
+}
+.presentation {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 0 48px;
+}
+
+acceuil.presentation p {
+  flex: 1;
+  color: #432D23;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+acceuil.presentation img {
+  width: 184px;
+  max-width: 50%;
+  height: 327px;
+  border-radius: 8px;
+}
+acceuil.h3{
+    flex: 1;
+    font-size: 19px;
+    color:#925D3C
+}
+.atelier {
+    --vide: #E8D9BF ;
+    --plein:#B5532F ;
+}
+.atelier:has(#mer:checked){
+    --vide:#CFE3EC ;
+    --plein:#1F4E6B;
+}
+.atelier:has(#desert:checked){
+    --vide:#F3E2B3;
+    --plein:#D9A441;
+}
+.atelier main{
+    max-width: 520px;
+    margin: auto;
+    padding: 0 24px 48px;
+    text-align: center;
+    color: #432D23;
+}
+.palettes {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.palettes label {
+    padding: 10px 16px;
+    border: 2px solid #432D23;
+    border-radius: 20px;
+    cursor: pointer;
+}
+.atelier:has(#rome:checked) label[for="rome"],
+.atelier:has(#mer:checked) label[for="mer"],
+.atelier:has(#desert:checked) label[for="desert"] {
+  background: #432D23;
+  color: #F4EBDD;
+}
+.mosaique {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  padding: 8px;
+  border: 6px solid #D9A441;
+  background: #fff;
+}
+.mosaique label {
+  cursor: pointer;
+}
+.mosaique span {
+  display: block;
+  aspect-ratio: 1;
+  background: var(--vide);
+  transition: transform 0.15s;
+}
+.mosaique label:hover span {
+  transform: scale(1.1);
+}
+.mosaique input:checked + span {
+  background: var(--plein);
+}
+.astuce {
+  margin-top: 24px;
+  font-size: 14px;
+}
+@media print {
+  header, .palettes, .consigne, .astuce {
+    display: none;
+  }
+}
